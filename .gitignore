@@ -1,0 +1,8 @@
+# 本地源码、测试与构建产物不随仓库公开（作品集只展示 APK / 截图 / 文档）
+app/
+test/
+build/
+*.properties
+shots.txt
+screenshot-plan.md
+*.log
