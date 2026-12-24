@@ -6,3 +6,4 @@ build/
 shots.txt
 screenshot-plan.md
 *.log
+*.idsig
