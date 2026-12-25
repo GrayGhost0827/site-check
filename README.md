@@ -7,7 +7,7 @@
 
 ![今日巡检](screenshots/01-today.png)
 
-`Android 8.0+` · `离线可用` · `不申请任何权限` · `零第三方依赖` · `APK 约 91 KB` · `v1.0`
+`Android 8.0+` · `离线可用` · `不申请任何权限` · `零第三方依赖` · `APK 约 99 KB` · `v1.0`
 
 ---
 
@@ -53,7 +53,9 @@
 
 ### 下载安装
 
-- 下载 [`releases/巡检-v1.0.apk`](releases/巡检-v1.0.apk)（90,596 字节，约 91 KB；Android 8.0+，minSdk 26 / targetSdk 34）；文件管理器点开安装，首次需允许「安装未知应用」。新版本覆盖安装数据保留；卸载会清空本地数据，请先备份。
+- 下载 [`releases/SiteCheck-v1.0.apk`](releases/SiteCheck-v1.0.apk)（98,788 字节，约 99 KB；Android 8.0+，minSdk 26 / targetSdk 34）；文件管理器点开安装，首次需允许「安装未知应用」。新版本覆盖安装数据保留；卸载会清空本地数据，请先备份。
+- 发布签名：release 证书 `CN=GrayGhost Portfolio`（RSA 4096，SHA-256 `0805ae3e75bdb62452253a5537e5527425fed13a42b0b770a80ba95f996e863c`）；校验方式与证书详情见 [`docs/测试报告.md`](docs/测试报告.md)。
+- 镜像：[AtomGit · GrayGhost/site-check](https://atomgit.com/GrayGhost/site-check)（GitHub 为主仓库，内容同步更新）。
 - 完整操作见 [`docs/使用说明.md`](docs/使用说明.md)；本仓库是作品集项目，公开 APK、截图与文档，**不包含完整源码**，关键实现以代码片段形式放在 [`docs/技术实现.md`](docs/技术实现.md)。
 
 ---
@@ -67,7 +69,7 @@
 | 决策 | 选择 | 理由 |
 | --- | --- | --- |
 | 语言 / UI | 纯 Java 8 + 原生 View，代码拼装界面 | 不引 AndroidX/Material，包体小、启动快、行为可控 |
-| 依赖 | 零第三方依赖，APK 90,596 字节 | 无供应链与版本升级负担；HTTP/JSON 用系统自带能力 |
+| 依赖 | 零第三方依赖，APK 98,788 字节 | 无供应链与版本升级负担；HTTP/JSON 用系统自带能力 |
 | 存储 | 本机 JSON（`files/sitecheck.json`），原子写 + `.bak` 回退 | 单机单用户数据量小；JSON 可直接做备份文件 |
 | 权限 | **不申请任何权限**（无 INTERNET / 存储 / 通知） | 离线巡检不需要联网；备份与导出用 SAF，不碰存储权限 |
 | 构建 | aapt2 → javac → d8 → zipalign → apksigner（脚本可复现） | 不依赖 Gradle，构建产物与签名步骤透明 |
@@ -150,7 +152,7 @@ MainActivity（今日 / 记录 / 整改 / 设置 + 整屏执行页 + 弹层）
 ### 测试
 
 - **JVM 单测 49 个全部通过**：计划匹配、任务幂等/快照、临时巡检编号、草稿、提交校验、整改生成与编号接续、提交幂等、超期边界、状态机与非法迁移、看板排序/筛选、汇总、月度统计、示例数据相对日期、导出三表、xlsx 结构、截止时间、时间工具、State 辅助（见 [`docs/测试报告.md`](docs/测试报告.md)）。
-- **构建与产物**：`com.dsh.sitecheck` / `巡检` / versionCode 1 / versionName 1.0 / minSdk 26 / targetSdk 34；`aapt2 dump badging` 无任何 `uses-permission`；APK 90,596 字节；v2 + v3 签名校验通过。
+- **构建与产物**：`com.dsh.sitecheck` / `巡检` / versionCode 1 / versionName 1.0 / minSdk 26 / targetSdk 34；`aapt2 dump badging` 无任何 `uses-permission`；APK 98,788 字节；v2 + v3 签名校验通过。
 - **XLSX 校验**：测试写出 `build/test-report.xlsx`，openpyxl 3.1.5 打开确认 3 个 sheet、表头、冻结行 `A2`、行数（记录 6 行含表头 / 整改 5 行 / 汇总 13 行）。
 - **真机**：Yan's Pad（2880×1800）安装并完成 5 张截图，覆盖今日、执行页、记录、整改列表、整改详情弹层；截图即来自真机（详见测试报告第 5 节）。复现：`./portfolio/scripts/test-core.sh portfolio/repos/site-check`（本地）。
 
